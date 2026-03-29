@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nursery school · creative gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9f3e8 0%, #fff5e6 100%);
+            font-family: 'Segoe UI', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        /* main gallery container */
+        .gallery {
+            max-width: 1300px;
+            width: 100%;
+        }
+
+        .gallery-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .gallery-title h1 {
+            font-size: 3rem;
+            font-weight: 500;
+            color: #4a2b1a;
+            text-shadow: 3px 3px 0 #fdd49c, 6px 6px 0 rgba(255, 215, 175, 0.5);
+            letter-spacing: 2px;
+            word-break: break-word;
+        }
+
+        .gallery-title p {
+            font-size: 1.3rem;
+            color: #7b5e47;
+            background: #fff0d8;
+            display: inline-block;
+            padding: 0.4rem 2rem;
+            border-radius: 40px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-top: 0.5rem;
+        }
+
+        /* grid — 5 creative frame types */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2.2rem 1.5rem;
+            justify-items: center;
+            align-items: start;
+        }
+
+        /* base card */
+        .photo-card {
+            width: 100%;
+            max-width: 300px;
+            transition: transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px);
+        }
+
+        /* image wrapper (inside the frame) */
+        .image-wrap {
+            width: 100%;
+            aspect-ratio: 1 / 1;  /* square nursery pics */
+            overflow: hidden;
+            background: #f0ead5;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: scale 0.3s ease;
+        }
+
+        .photo-card:hover .image-wrap img {
+            scale: 1.03;
+        }
+
+        /* caption / description */
+        .caption {
+            margin-top: 0.8rem;
+            font-size: 1rem;
+            color: #3b2c1e;
+            font-weight: 500;
+            background: rgba(255, 245, 225, 0.7);
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            backdrop-filter: blur(2px);
+        }
+
+        /* ========== CREATIVE FRAME STYLES ========== */
+
+        /* 1. POLAROID CLASSIC */
+        .frame-polaroid {
+            background: #fef9e7;
+            padding: 12px 12px 30px 12px;
+            box-shadow: 0 10px 12px rgba(0,0,0,0.15), 0 0 0 1px #eee0c7 inset;
+            border-radius: 2px;
+            transform: rotate(-0.5deg);
+        }
+
+        .frame-polaroid .image-wrap {
+            border: 2px solid white;
+            outline: 1px solid #d6b18b;
+        }
+
+        /* 2. PASTEL CHALKBOARD with drawn effect */
+        .frame-chalk {
+            background: #a7c7c9;  /* soft teal */
+            padding: 16px 16px 22px 16px;
+            border-radius: 30px 10px 30px 10px;
+            box-shadow: 0 10px 0 #6e8f8b, 0 12px 18px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .frame-chalk::before {
+            content: "✿";
+            font-size: 1.8rem;
+            color: #fdeacb;
+            position: absolute;
+            top: -8px;
+            left: 10px;
+            text-shadow: 2px 2px 0 #b0866f;
+            opacity: 0.7;
+            transform: rotate(-10deg);
+        }
+
+        .frame-chalk::after {
+            content: "☁️ ☀️";
+            font-size: 1.2rem;
+            letter-spacing: 6px;
+            position: absolute;
+            bottom: 0px;
+            right: 12px;
+            color: #ffeacc;
+            opacity: 0.5;
+        }
+
+        .frame-chalk .image-wrap {
+            border: 4px solid #ffeac2;
+            border-radius: 20px 4px 20px 4px;
+            box-shadow: 0 0 0 2px #b56f4b;
+        }
+
+        /* 3. CLOUD COTTON (soft & fluffy) */
+        .frame-cloud {
+            background: #f0f7fa;
+            padding: 22px 16px 28px 16px;
+            border-radius: 100px 100px 80px 80px / 120px 120px 100px 100px;
+            box-shadow: 0 12px 0 #c0b6a3, 0 20px 20px -8px rgba(0,0,0,0.3);
+            border: 2px solid white;
+        }
+
+        .frame-cloud .image-wrap {
+            border-radius: 60px 20px 60px 20px;
+            border: 5px solid rgba(255, 255, 240, 0.9);
+            outline: 1px dashed #9ac7d9;
+            outline-offset: -3px;
+        }
+
+        /* 4. CRAYON / WAX (chunky crayon texture) */
+        .frame-crayon {
+            background: #f9cf9c;
+            padding: 14px 14px 18px 14px;
+            border: 6px solid #fb9c6a;
+            border-radius: 40px 8px 40px 8px;
+            box-shadow: 0 12px 0 #b16431, 0 12px 15px rgba(0,0,0,0.25);
+            transform: rotate(1deg);
+        }
+
+        .frame-crayon .image-wrap {
+            border: 3px solid #ffe59a;
+            border-radius: 30px 0 30px 0;
+            box-shadow: inset 0 0 0 2px #e38c54;
+        }
+
+        .frame-crayon .caption {
+            background: #fbb37c;
+            color: #2f1d0f;
+            font-weight: bold;
+            border: 2px solid #ffe1a4;
+        }
+
+        /* 5. STICKER BOOM (colorful layered stickers) */
+        .frame-sticker {
+            background: #ffdae7;
+            padding: 20px 12px 25px 12px;
+            border-radius: 30px 30px 30px 30px;
+            box-shadow: 8px 8px 0 #ea9ab2, -6px 6px 0 #b2d89c, 0 16px 16px -4px rgba(0,0,0,0.2);
+            border: 3px dotted #fea1a1;
+            position: relative;
+        }
+
+        .frame-sticker::before {
+            content: "✨ ⭐ 🐻";
+            font-size: 2rem;
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.1));
+            transform: rotate(-5deg);
+        }
+
+        .frame-sticker::after {
+            content: "🐰 🐼";
+            font-size: 2rem;
+            position: absolute;
+            bottom: -20px;
+            right: 0px;
+            filter: drop-shadow(2px 2px 2px #f5a3b9);
+            transform: rotate(5deg);
+        }
+
+        .frame-sticker .image-wrap {
+            border: 7px solid white;
+            border-radius: 50% 20% 50% 20%;
+            box-shadow: 0 0 0 3px #f7be8a, 0 0 0 6px #fdeba0;
+        }
+
+        /* small variant for mobile */
+        @media (max-width: 600px) {
+            .gallery-title h1 {
+                font-size: 2.2rem;
+            }
+            .gallery-grid {
+                gap: 2rem 0.8rem;
+            }
+        }
+
+        /* dummy placeholder images: cute nursery style pics (via unsplash kid friendly) */
+        /* all images are from placeholder sources but with nice description */
+        .demo-note {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 1rem;
+            color: #956b4a;
+            background: #ffe2c1;
+            padding: 0.3rem 2rem;
+            border-radius: 60px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="gallery">
+        <div class="gallery-title">
+            <h1>🌈 little sprouts gallery</h1>
+            <p>creative frames · nursery fun</p>
+        </div>
+
+        <!-- grid of 5 photo cards each with unique frame style -->
+        <div class="gallery-grid">
+            
+            <!-- 1. POLAROID frame -->
+            <div class="photo-card frame-polaroid">
+                <div class="image-wrap">
+                    <!-- nursery image: toddler painting -->
+                    <img src="https://placecats.com/300/300?random=1" alt="child painting with hands" 
+                         onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Crect%20width%3D%22300%22%20height%3D%22300%22%20fill%3D%22%23fdeacb%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22120%22%20r%3D%2240%22%20fill%3D%22%23fbb37c%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22110%22%20r%3D%225%22%20fill%3D%22%23331c0e%22%2F%3E%3Ccircle%20cx%3D%22190%22%20cy%3D%22110%22%20r%3D%225%22%20fill%3D%22%23331c0e%22%2F%3E%3Cpath%20d%3D%22M120%20160%20Q150%20190%20180%20160%22%20stroke%3D%22%23ac4f2e%22%20stroke-width%3D%226%22%20fill%3D%22none%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22220%22%20width%3D%22180%22%20height%3D%2230%22%20fill%3D%22%23b0d3d1%22%20rx%3D%2210%22%2F%3E%3Ctext%20x%3D%22100%22%20y%3D%22245%22%20font-size%3D%2220%22%20fill%3D%22%23fff9ec%22%3E%F0%9F%8E%A8%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                </div>
+                <div class="caption">🌈 finger painting</div>
+            </div>
+
+            <!-- 2. CHALKBOARD frame -->
+            <div class="photo-card frame-chalk">
+                <div class="image-wrap">
+                    <!-- nursery image: building blocks -->
+                    <img src="https://placekitten.com/300/300?image=12" alt="child playing with blocks"
+                         onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Crect%20width%3D%22300%22%20height%3D%22300%22%20fill%3D%22%23bdd9d2%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%22120%22%20width%3D%2250%22%20height%3D%2250%22%20fill%3D%22%23f5b681%22%20rx%3D%228%22%2F%3E%3Crect%20x%3D%22140%22%20y%3D%22180%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23d99b5c%22%20rx%3D%228%22%2F%3E%3Crect%20x%3D%22180%22%20y%3D%2290%22%20width%3D%2240%22%20height%3D%2240%22%20fill%3D%22%23e6b56d%22%20rx%3D%226%22%2F%3E%3Ccircle%20cx%3D%2295%22%20cy%3D%22195%22%20r%3D%2220%22%20fill%3D%22%239cd6c1%22%2F%3E%3C%2Fsvg%3E'">
+                </div>
+                <div class="caption">🧸 block friends</div>
+            </div>
+
+            <!-- 3. CLOUD frame -->
+            <div class="photo-card frame-cloud">
+                <div class="image-wrap">
+                    <!-- nursery image: story time -->
+                    <img src="https://placecats.com/300/300?random=2" alt="story time"
+                         onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Crect%20width%3D%22300%22%20height%3D%22300%22%20fill%3D%22%23eef6f0%22%2F%3E%3Cpath%20d%3D%22M60%20100%20Q120%2050%20180%20100%20T260%20120%20Q240%20170%20180%20180%20T90%20180%20Q70%20150%2060%20100%22%20fill%3D%22%23fdecd3%22%2F%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22140%22%20r%3D%2212%22%20fill%3D%22%23533e2b%22%2F%3E%3Ccircle%20cx%3D%22190%22%20cy%3D%22140%22%20r%3D%2212%22%20fill%3D%22%23533e2b%22%2F%3E%3Cpath%20d%3D%22M140%20180%20Q160%20210%20190%20180%22%20stroke%3D%22%23d27d4d%22%20stroke-width%3D%228%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E'">
+                </div>
+                <div class="caption">☁️ story cloud</div>
+            </div>
+
+            <!-- 4. CRAYON frame -->
+            <div class="photo-card frame-crayon">
+                <div class="image-wrap">
+                    <!-- nursery image: outdoor play -->
+                    <img src="https://placecats.com/300/300?random=3" alt="outdoor fun"
+                         onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Crect%20width%3D%22300%22%20height%3D%22300%22%20fill%3D%22%23fbe5b9%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%22150%22%20r%3D%2235%22%20fill%3D%22%2379b8c7%22%2F%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%22120%22%20r%3D%2240%22%20fill%3D%22%23f0b27b%22%2F%3E%3Crect%20x%3D%22120%22%20y%3D%22180%22%20width%3D%2260%22%20height%3D%2240%22%20fill%3D%22%2393c47b%22%20rx%3D%2210%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22100%22%20r%3D%2210%22%20fill%3D%22%23fae051%22%2F%3E%3C%2Fsvg%3E'">
+                </div>
+                <div class="caption">🖍️ crayon park</div>
+            </div>
+
+            <!-- 5. STICKER frame -->
+            <div class="photo-card frame-sticker">
+                <div class="image-wrap">
+                    <!-- nursery image: nap time cozy -->
+                    <img src="https://placecats.com/300/300?random=4" alt="nap time"
+                         onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Crect%20width%3D%22300%22%20height%3D%22300%22%20fill%3D%22%23fedac5%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%22110%22%20width%3D%22160%22%20height%3D%22100%22%20fill%3D%22%23e3b389%22%20rx%3D%2220%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22155%22%20r%3D%2210%22%20fill%3D%22%233d2818%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22155%22%20r%3D%2210%22%20fill%3D%22%233d2818%22%2F%3E%3Cpath%20d%3D%22M120%20190%20Q150%20210%20180%20190%22%20stroke%3D%22%239f6342%22%20stroke-width%3D%225%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E'">
+                </div>
+                <div class="caption">🐻 sticker dreams</div>
+            </div>
+        </div>
+
+        <!-- small note (images are placeholders, but frame styles are real!) -->
+        <div class="demo-note">
+            ⭐ each frame is a different creative style: polaroid, chalk, cloud, crayon, sticker ⭐
+        </div>
+    </div>
+
+    <!-- optional description: all images are nursery friendly (fallback SVGs) -->
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nursery · clothesline grid</title>
+  <!-- Google Font & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* all classes prefixed with ns- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #b8e1fc;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* clouds */
+    .ns-cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 1000px;
+      box-shadow: 0 10px 20px rgba(255,255,240,0.3);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .ns-cloud1 {
+      width: 180px;
+      height: 70px;
+      top: 20px;
+      left: 5%;
+    }
+    .ns-cloud1::before,
+    .ns-cloud1::after {
+      content: '';
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+    }
+    .ns-cloud1::before {
+      width: 70px;
+      height: 70px;
+      top: -30px;
+      left: 20px;
+    }
+    .ns-cloud1::after {
+      width: 100px;
+      height: 100px;
+      top: -50px;
+      left: 70px;
+    }
+    .ns-cloud2 {
+      width: 220px;
+      height: 80px;
+      bottom: 80px;
+      right: 3%;
+    }
+    .ns-cloud2::before,
+    .ns-cloud2::after {
+      content: '';
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+    }
+    .ns-cloud2::before {
+      width: 90px;
+      height: 90px;
+      top: -40px;
+      left: 20px;
+    }
+    .ns-cloud2::after {
+      width: 120px;
+      height: 120px;
+      top: -60px;
+      left: 90px;
+    }
+
+    /* grass */
+    .ns-grass {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 50px;
+      background: #7cb342;
+      border-radius: 100px 100px 0 0;
+      box-shadow: 0 -5px 0 #558b2f;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .ns-grass::before {
+      content: '🌿🌱🌼🌱🌿';
+      position: absolute;
+      top: -25px;
+      left: 20px;
+      font-size: 2rem;
+      color: #2e7d32;
+      opacity: 0.5;
+      letter-spacing: 15px;
+      text-shadow: 2px 5px 3px #1b5e20;
+    }
+
+    /* title */
+    .ns-gallery-title {
+      font-size: 3.5rem;
+      color: #fef9e7;
+      text-shadow: 5px 5px 0 #f9a825, 8px 8px 0 rgba(0,0,0,0.1);
+      margin-bottom: 0.5rem;
+      letter-spacing: 2px;
+      transform: rotate(-1deg);
+      z-index: 20;
+      text-align: center;
+    }
+    .ns-sub {
+      font-size: 1.6rem;
+      color: #fff9c4;
+      background: #f57f17;
+      display: inline-block;
+      padding: 0.3rem 2rem;
+      border-radius: 60px;
+      box-shadow: 0 8px 0 #bf360c;
+      margin-bottom: 2rem;
+      transform: rotate(1deg);
+      z-index: 20;
+    }
+
+    /* gallery grid (no scroll) */
+    .ns-gallery-grid {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      position: relative;
+      z-index: 30;
+    }
+
+    /* each row = one clothesline */
+    .ns-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px 20px;
+      position: relative;
+      padding-top: 60px;
+      margin-bottom: 40px;
+    }
+
+    /* rope */
+    .ns-row::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: #8d6e63;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #bcaaa4 0px,
+        #bcaaa4 8px,
+        #8d6e63 8px,
+        #8d6e63 16px
+      );
+      border-radius: 20px;
+      box-shadow: 0 4px 0 #4e342e;
+      z-index: 2;
+    }
+
+    /* polaroid item */
+    .ns-photo-item {
+      display: inline-block;
+      width: 240px;
+      background: #fffef7;
+      padding: 15px 15px 25px 15px;
+      box-shadow: 0 15px 0 #bcaaa4, 0 20px 15px rgba(0,0,0,0.2);
+      border-radius: 20px 20px 10px 10px;
+      transform: rotate(var(--rot, 0deg)) translateY(var(--y, 0));
+      transition: all 0.25s ease;
+      position: relative;
+      border: 3px solid #ffe082;
+      --rot: -1deg;
+      cursor: pointer;
+    }
+    .ns-photo-item:nth-child(odd) {
+      --rot: 2deg;
+      --y: -5px;
+    }
+    .ns-photo-item:nth-child(3n) {
+      --rot: -3deg;
+      --y: 2px;
+    }
+    .ns-photo-item:nth-child(5n + 2) {
+      --rot: 1.5deg;
+      --y: -8px;
+    }
+    .ns-photo-item:nth-child(7n + 4) {
+      --rot: -2.5deg;
+      --y: 4px;
+    }
+
+    /* string from item to rope */
+    .ns-photo-item::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      width: 4px;
+      height: 45px;
+      background: #a1887f;
+      background: linear-gradient(45deg, #8d6e63, #bcaaa4);
+      border-radius: 4px;
+      transform: translateX(-50%) rotate(2deg);
+      box-shadow: 0 2px 3px #4e342e;
+      z-index: 3;
+    }
+
+    /* clothespin */
+    .ns-clothespin {
+      position: absolute;
+      top: -47px;
+      left: 50%;
+      transform: translateX(-50%) rotate(5deg);
+      font-size: 2rem;
+      line-height: 1;
+      filter: drop-shadow(2px 4px 2px rgba(0,0,0,0.2));
+      z-index: 10;
+      text-shadow: 0 2px 0 #efebe9;
+      transition: 0.2s;
+    }
+    .ns-photo-item:hover .ns-clothespin {
+      transform: translateX(-50%) rotate(15deg) scale(1.1);
+    }
+    .ns-photo-item:hover {
+      transform: rotate(var(--rot, 0deg)) translateY(var(--y, 0)) scale(1.02);
+      box-shadow: 0 18px 0 #bcaaa4, 0 25px 25px rgba(0,0,0,0.25);
+    }
+
+    .ns-photo-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 15px 15px 5px 5px;
+      border: 4px solid #ffe082;
+      background: #f0f0d0;
+      box-shadow: inset 0 0 0 2px white;
+      pointer-events: none;
+    }
+
+    .ns-caption {
+      font-size: 1.5rem;
+      text-align: center;
+      margin-top: 12px;
+      color: #5d4037;
+      background: #ffecb3;
+      display: inline-block;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      width: auto;
+      box-shadow: 0 3px 0 #ffb74d;
+      transform: rotate(-0.5deg);
+      line-height: 1.2;
+    }
+
+    /* birds on ropes */
+    .ns-bird {
+      position: absolute;
+      top: 8px;
+      z-index: 20;
+      font-size: 2rem;
+      filter: drop-shadow(0 4px 2px #795548);
+      pointer-events: none;
+    }
+    .ns-bird1 {
+      left: 15%;
+      transform: scaleX(-1);
+    }
+    .ns-bird2 {
+      left: 45%;
+    }
+    .ns-bird3 {
+      right: 20%;
+    }
+
+    /* handprints background */
+    .ns-handprints {
+      position: fixed;
+      bottom: 20px;
+      left: 0;
+      width: 100%;
+      font-size: 2.2rem;
+      color: rgba(200, 230, 150, 0.3);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 0;
+      transform: rotate(-2deg);
+    }
+
+    /* lightbox modal */
+    .ns-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+    .ns-modal-content {
+      background: #fff9e6;
+      padding: 25px 25px 35px;
+      border-radius: 80px 20px 80px 20px;
+      max-width: 700px;
+      width: 90%;
+      text-align: center;
+      border: 8px solid #ffe082;
+      box-shadow: 0 25px 0 #bc8f4b, 0 30px 30px black;
+      position: relative;
+      animation: bounceIn 0.3s;
+    }
+    @keyframes bounceIn {
+      0% {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      80% {
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+    .ns-modal-img {
+      width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      border-radius: 50px 10px 50px 10px;
+      border: 5px solid #fbc02d;
+      background: #efebe9;
+    }
+    .ns-modal-caption {
+      font-size: 2.5rem;
+      color: #3e2723;
+      background: #fff9c4;
+      display: inline-block;
+      padding: 0.3rem 2rem;
+      border-radius: 60px;
+      margin: 20px 0 10px;
+      box-shadow: 0 5px 0 #f9a825;
+    }
+    .ns-close-modal {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 3rem;
+      color: #f57f17;
+      cursor: pointer;
+      background: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 0 #b71c1c;
+      transition: 0.1s;
+    }
+    .ns-close-modal:hover {
+      transform: scale(1.1);
+      background: #ffb74d;
+    }
+
+    /* responsive */
+    @media (max-width: 800px) {
+      .ns-photo-item {
+        width: 200px;
+      }
+      .ns-photo-img {
+        height: 150px;
+      }
+      .ns-caption {
+        font-size: 1.3rem;
+      }
+      .ns-row {
+        gap: 20px;
+      }
+    }
+    @media (max-width: 550px) {
+      .ns-photo-item {
+        width: 160px;
+      }
+      .ns-photo-img {
+        height: 120px;
+      }
+    }
+
+    /* extra spark */
+    .ns-gallery-grid::after {
+      content: '✨ ⭐ ✨ ⭐ ✨';
+      display: block;
+      text-align: center;
+      font-size: 2rem;
+      color: #fffacd;
+      opacity: 0.8;
+      text-shadow: 2px 2px 2px #fbc02d;
+      margin-top: 10px;
+      animation: twinkle 3s infinite alternate;
+    }
+    @keyframes twinkle {
+      0% {
+        opacity: 0.3;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- clouds -->
+  <div class="ns-cloud ns-cloud1"></div>
+  <div class="ns-cloud ns-cloud2"></div>
+
+  <h1 class="ns-gallery-title">🧸 little memories 🧸</h1>
+  <div class="ns-sub">snapshots from our nursery</div>
+
+  <!-- grid gallery (no scroll) -->
+  <div class="ns-gallery-grid" id="nsGalleryGrid"></div>
+
+  <!-- grass and handprints -->
+  <div class="ns-grass"></div>
+  <div class="ns-handprints">✋ ✋ ✋ ✋ ✋ ✋ ✋ ✋ ✋ ✋</div>
+
+  <!-- lightbox modal -->
+  <div id="nsLightboxModal" class="ns-modal">
+    <div class="ns-modal-content">
+      <span class="ns-close-modal" id="nsCloseModalBtn">&times;</span>
+      <img class="ns-modal-img" id="nsModalImage" src="" alt="enlarged memory">
+      <div class="ns-modal-caption" id="nsModalCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // photo data (same playful set)
+      const photos = [
+        { id: '101', caption: '🍃 outdoor play' },
+        { id: '104', caption: '🌊 water fun' },
+        { id: '106', caption: '🌸 flower hunt' },
+        { id: '108', caption: '🐕 puppy visit' },
+        { id: '110', caption: '☀️ sunny day' },
+        { id: '112', caption: '🌳 story time' },
+        { id: '115', caption: '🐛 bug safari' },
+        { id: '116', caption: '🍁 leaf art' },
+        { id: '117', caption: '💦 splash pool' },
+        { id: '120', caption: '🦋 butterfly' },
+        { id: '122', caption: '🎨 finger paint' },
+        { id: '124', caption: '🚲 bike day' },
+        { id: '145', caption: '🤗 group hug' },
+        { id: '26', caption: '🧳 little trip' }
+      ];
+
+      const gallery = document.getElementById('nsGalleryGrid');
+
+      // group into rows of 4
+      const rows = [];
+      for (let i = 0; i < photos.length; i += 4) {
+        rows.push(photos.slice(i, i + 4));
+      }
+
+      // build each row
+      rows.forEach((rowPhotos, rowIndex) => {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'ns-row';
+
+        // add birds on first row only (just for fun)
+        if (rowIndex === 0) {
+          rowDiv.innerHTML = `
+            <span class="ns-bird ns-bird1">🐦</span>
+            <span class="ns-bird ns-bird2">🐤</span>
+            <span class="ns-bird ns-bird3">🐧</span>
+          `;
+        }
+
+        // add photo items
+        rowPhotos.forEach(item => {
+          const imgUrl = `https://picsum.photos/id/${item.id}/240/200`;
+          const largeImgUrl = `https://picsum.photos/id/${item.id}/800/600`;
+
+          const photoDiv = document.createElement('div');
+          photoDiv.className = 'ns-photo-item';
+
+          // clothespin
+          const pinSpan = document.createElement('span');
+          pinSpan.className = 'ns-clothespin';
+          pinSpan.textContent = '🧷';
+          photoDiv.appendChild(pinSpan);
+
+          // image
+          const img = document.createElement('img');
+          img.className = 'ns-photo-img';
+          img.src = imgUrl;
+          img.alt = item.caption;
+          img.loading = 'lazy';
+          photoDiv.appendChild(img);
+
+          // caption
+          const capSpan = document.createElement('div');
+          capSpan.className = 'ns-caption';
+          capSpan.textContent = item.caption;
+          photoDiv.appendChild(capSpan);
+
+          // click for lightbox
+          photoDiv.addEventListener('click', function() {
+            document.getElementById('nsModalImage').src = largeImgUrl;
+            document.getElementById('nsModalCaption').textContent = item.caption;
+            document.getElementById('nsLightboxModal').style.display = 'flex';
+          });
+
+          rowDiv.appendChild(photoDiv);
+        });
+
+        gallery.appendChild(rowDiv);
+      });
+
+      // lightbox modal
+      const modal = document.getElementById('nsLightboxModal');
+      const closeBtn = document.getElementById('nsCloseModalBtn');
+
+      closeBtn.addEventListener('click', function() {
+        modal.style.display = 'none';
+      });
+
+      window.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          modal.style.display = 'none';
+        }
+      });
+
+      // small extra tilt for clothespins
+      document.querySelectorAll('.ns-clothespin').forEach((pin, index) => {
+        if (index % 2 === 0) {
+          pin.style.transform = 'translateX(-50%) rotate(-5deg)';
+        } else {
+          pin.style.transform = 'translateX(-50%) rotate(8deg)';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

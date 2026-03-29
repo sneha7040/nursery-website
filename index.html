@@ -1,0 +1,2387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="./assets/css/all.min.css" />
+    <link rel="stylesheet" href="./assets/css/nice-select.css" />
+    <link rel="stylesheet" href="./assets/css/slick.css" />
+    <link rel="stylesheet" href="./assets/css/slick-theme.css" />
+    <link rel="stylesheet" href="./assets/css/odometer.css" />
+    <link rel="stylesheet" href="./assets/css/magnific-popup.css" />
+    <link rel="stylesheet" href="./assets/css/flaticon.css" />
+    <link rel="stylesheet" href="./assets/css/main.css" />
+    <link rel="stylesheet" href="./assets/css/custom.css" />
+    <link rel="stylesheet" href="./assets/css/responsive.css" />
+    <link rel="stylesheet" href="./assets/css/custom_jahi.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <link
+      rel="shortcut icon"
+      href="assets/images/favicon.png"
+      type="image/x-icon"
+    />
+    <!-- <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/owl-carousel/1.3.3/owl.carousel.min.css'> -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.2/animate.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
+    />
+    <!-- REVOLUTION STYLE SHEETS -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="assets/js/revolution-slider/css/rs6.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="assets/js/revolution-slider/extra-rev-slider1.css"
+    />
+  </head>
+  <style>
+    .kids-slider {
+      height: 90vh;
+    }
+
+    .kidsSwiper,
+    .swiper-slide {
+      height: 90vh;
+    }
+
+    .swiper-slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .slide1 {
+      background: url("./banners/bannar5.jpg") center/cover no-repeat;
+    }
+
+    .slide2 {
+      background: url("./banners/bannar10.png") center/cover no-repeat;
+    }
+
+    .slide3 {
+      background: url("./banners/bannar11.png") center/cover no-repeat;
+    }
+
+    .swiper-slide::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.612),
+        rgba(0, 0, 0, 0.382)
+      );
+    }
+
+    .slider-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+      max-width: 700px;
+      font-family: "Bubblegum Sans", cursive;
+    }
+
+    .slider-content h1 {
+      font-size: 70px;
+      color: #ffd54f;
+    }
+
+    .slider-content h3 {
+      font-size: 30px;
+      color: rgb(212, 28, 18);
+    }
+
+    .slider-content p {
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    .slider-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 30px;
+      background-color: rgb(212, 28, 18);
+      color: white;
+      border-radius: 40px;
+      font-size: 18px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .slider-btn:hover {
+      background: #ff3d2e;
+    }
+
+    .flex-row-reverse {
+      flex-direction: row-reverse;
+      padding-right: 74px;
+    }
+    .logo {
+      padding-left: 28px;
+    }
+     .menu li a {
+      font-family: "Baloo 2", cursive;
+    }
+
+    @media (min-width: 992px) {
+      .menu li {
+        position: relative;
+        padding-right: 10px;
+      }
+    }
+
+    .about-section .circle2::before {
+      position: absolute;
+      content: "";
+      bottom: -156px;
+      left: 20%;
+      width: 100px;
+      height: 101px;
+      background: #f3b90b;
+      border-radius: 50%;
+      animation: child 2s infinite linear;
+      z-index: 4;
+    }
+
+  </style>
+  <body>
+    <!-- ==========Preloader Overlay Starts Here========== -->
+    <div class="overlayer">
+      <main
+        class="flexy__item flexy--items-center flexy--justify-center flexy--column bg-color-genx-preloader"
+      >
+        <section class="flexy__child">
+          <header class="space--normal">
+            <img src="./logo/logo.png" alt="" width="150" />
+          </header>
+
+          <article class="space--huge">
+            <div class="preloader preloader--pendulum space--normal">
+              <div class="preloader__ball">
+                <div class="ball"></div>
+              </div>
+              <div class="preloader__ball">
+                <div class="ball"></div>
+              </div>
+              <div class="preloader__ball">
+                <div class="ball"></div>
+              </div>
+              <div class="preloader__ball">
+                <div class="ball"></div>
+              </div>
+              <div class="preloader__ball">
+                <div class="ball"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+    <div class="scrollToTop"><i class="fas fa-angle-up"></i></div>
+    <div class="whtatsapp-api wow bounceInDown">
+      <!-- <a
+        href="https://api.whatsapp.com/send/?phone=918274800117"
+        class="float-whatsapp"
+        target="_blank"
+      > -->
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+    </div>
+    <div class="call-side-panel">
+      <i
+        class="fa-solid fa-phone wow pulse"
+        data-wow-iteration="infinite"
+        data-wow-duration="1500ms"
+      ></i
+      >&nbsp;&nbsp;<a href="tel:+919725124574">9725124574</a>
+    </div>
+    <div class="overlay"></div>
+    <div class="overlayTwo"></div>
+    <!-- ==========Preloader Overlay Ends Here========== -->
+     <style>
+      @media(max-width:776px){
+        .slider-content h1 {
+          font-size: 50px;
+        }
+      }
+      
+     </style>
+    <header>
+      <div class="header-top">
+        <div class="container-fluid">
+          <div class="header-top-area">
+            <ul class="left">
+              <li>
+                Enroll Your Kids Now
+                <a
+                  href="#"
+                  class="btn my-custom-btn wow pulse"
+                  data-wow-iteration="infinite"
+                  data-bs-toggle="modal"
+                  data-bs-target="#exampleModal"
+                  >Click Here</a
+                >
+              </li>
+            </ul>
+            <ul class="social">
+              <li>
+                <a
+                  href="#"
+                  target="_blank"
+                ></a>
+              </li>
+              <li>
+                <a href="#" target="_blank"></a>
+              </li>
+              <li>
+                <a href="#" target="_blank"></a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  target="_blank"
+                ></a>
+              </li>
+              <!-- <li><a href="#" target="_blank"></a></li> -->
+            </ul>
+          </div>
+        </div>
+      </div>
+      <style>
+        #nursery-logo{
+          width:40%;
+
+        }
+
+        @media(max-width:776px){
+          #nursery-logo{
+          width:84px;
+
+        }
+        }
+      </style>
+      <div class="header-bottom">
+        <div class="container-fluid">
+          <div class="row main-nav sticky-navbar">
+            <div class="col-md-2 col-sm-6">
+              <div class="logo">
+                <a href="index.html">
+                  <img
+                    src="./assets/images/logo/cropped_circle_image.png"
+                    class="img-fluid"
+                    alt="logo"
+                    id="nursery-logo"
+                    
+                    height="auto"
+                  />
+                </a>
+              </div>
+            </div>
+
+            <div class="col-md-10 col-sm-6 d-flex flex-row-reverse">
+              <div class="menu-area">
+                <ul class="menu">
+                  <!-- home  -->
+                  <li>
+                    <a href="./index.html"><i class="fas fa-home"></i>Home</a>
+                  </li>
+                  <!-- About -->
+                  <li>
+                    <a href="#"><i class="fas fa-user"></i> About Us</a>
+                    <ul class="submenu">
+                      <li><a href="./about.html">About Us</a></li>
+                      <li>
+                        <a href="./mission-vission.html">Mission & Vision</a>
+                      </li>
+                      <li>
+                        <a href="./principal's-msg.html">Principal’s Message</a>
+                      </li>
+                      <li><a href="./founder.html">Our Founder</a></li>
+                      <li>
+                        <a href="./manager's-msg.html">Manager Message</a>
+                      </li>
+                      <li>
+                        <a href="management-committee.html"
+                          >Management Committee</a
+                        >
+                      </li>
+                    </ul>
+                  </li>
+
+                     <li>
+                    <a href="#"><i class="fas fa-user"></i>Hindi Medium</a>
+                    <!-- <ul class="submenu">
+                      <li><a href="./about.html">About Us</a></li>
+                      <li>
+                        <a href="./mission-vission.html">Mission & Vision</a>
+                      </li>
+                      <li>
+                        <a href="./principal's-msg.html">Principal’s Message</a>
+                      </li>
+                      <li><a href="./founder.html">Our Founder</a></li>
+                      <li>
+                        <a href="./manager's-msg.html">Manager Message</a>
+                      </li>
+                      <li>
+                        <a href="management-committee.html"
+                          >Management Committee</a
+                        >
+                      </li>
+                    </ul> -->
+                  </li>
+                  <!-- Admission -->
+                  <li>
+                    <a href="#"><i class="fas fa-file"></i> Admission</a>
+                    <ul class="submenu">
+                      <li><a href="admission.html">Admission</a></li>
+                      <li><a href="./fee-structure.html">Fees Structure</a></li>
+                      <li>
+                        <a href="./assessment-promotion.html"
+                          >Assessment & Promotion</a
+                        >
+                      </li>
+                      <li><a href="./dismissel.html">Dismissal</a></li>
+                    </ul>
+                  </li>
+
+                  <!-- Academic -->
+                  <li>
+                    <a href="#"><i class="fas fa-book"></i> Academics</a>
+                    <ul class="submenu">
+                      <li><a href="co-curricular.html">Co – Curricular</a></li>
+                      <!-- <li>
+                        <a href="computer-classes.html">Computer Classes</a>
+                      </li> -->
+                      <li>
+                        <a href="./rules-regulation.html">Rules & Regulation</a>
+                      </li>
+                      <li><a href="./dress-code.html">Dress Code</a></li>
+                      <li>
+                        <a href="teaching-staff.html"
+                          >Teaching & Non-Teaching Staff</a
+                        >
+                      </li>
+                    </ul>
+                  </li>
+
+                  <!-- Facilities -->
+                  <li>
+                    <a href="#"><i class="fas fa-school"></i> Facilities</a>
+                    <ul class="submenu">
+                      <!-- <li><a href="recognition.html">Recognition</a></li> -->
+                      <li><a href="transport.html">Transport</a></li>
+                    </ul>
+                  </li>
+
+                  <!-- Gallery -->
+                  <li>
+                    <a href="#"><i class="fas fa-image"></i> Gallery</a>
+                    <ul class="submenu">
+                      <li><a href="./gallary.html">Photo Gallery</a></li>
+                      <li><a href="./video-gallary.html">Video Gallery</a></li>
+                    </ul>
+                  </li>
+
+                  <!-- Contact -->
+                  <li>
+                    <a href="./contact-us.html"
+                      ><i class="fas fa-phone-alt"></i> Contact Us</a
+                    >
+                  </li>
+                </ul>
+
+                <div class="header-bar d-lg-none">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="home" class="hero-slider">
+      <section class="kids-slider">
+        <div class="swiper kidsSwiper">
+          <div class="swiper-wrapper">
+            <!-- Slide 1 -->
+            <div class="swiper-slide slide1">
+              <div class="slider-content">
+                <h3 class="slide-sub">Welcome To</h3>
+                <h1 class="slide-title">
+                  St. Vincent Pallotti Eng. Medium School
+                </h1>
+                <p class="slide-text">
+                  Caring, building, making future with love & learning
+                </p>
+
+                <a href="admission.html" class="slider-btn"> Apply Now </a>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="swiper-slide slide2">
+              <div class="slider-content">
+                <h3 class="slide-sub">Creative Learning</h3>
+                <h1 class="slide-title">Play & Learn</h1>
+                <p class="slide-text">
+                  We help children grow with creativity and fun
+                </p>
+
+                <a href="#" class="slider-btn"> Explore Programmes </a>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="swiper-slide slide3">
+              <div class="slider-content">
+                <h3 class="slide-sub">Happy Environment</h3>
+                <h1 class="slide-title">Bright Future</h1>
+                <p class="slide-text">
+                  Building confident and smart young learners
+                </p>
+
+                <a href="#" class="slider-btn"> Join Today </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-pagination"></div>
+        </div>
+      </section>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+      var swiper = new Swiper(".kidsSwiper", {
+        loop: true,
+
+        autoplay: {
+          delay: 4000,
+          disableOnInteraction: false,
+        },
+
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+
+        effect: "fade",
+      });
+    </script>
+    <!-- ==========About Section Starts Here========== -->
+    <section class="about-section pos-rel padding-top padding-bottom">
+      <div class="circle"></div>
+      <div class="about-bottom">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="about-thumb">
+                <img
+                  src="./banners/dress-code.jpg"
+                  alt="about"
+                  class="img-fluid"
+                  style="border-left: 8px solid rgb(243, 204, 31);border-bottom: 8px solid rgb(243, 204, 31); border-radius: 8px;"
+                />
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="about-content">
+                <div class="section-header left-style mb-olpo">
+                  <span class="cate"
+                    >About St. Vincent Pallotti Eng. Medium School</span
+                  >
+                  <h3 class="title">
+                    Individualized Care
+                    <span class="text-yellow"> For Every Child</span>
+                  </h3>
+                  <p class="fw-bold">
+                    At St. Vincent Pallotti English Medium School, every child
+                    is encouraged to grow academically, socially, and morally in
+                    a safe, caring, and disciplined environment. The school
+                    focuses on nurturing independent thinking, creativity,
+                    communication skills, and strong values in each student. Our
+                    dedicated and well-trained teachers work with passion and
+                    commitment to guide students toward achieving their full
+                    potential.
+                  </p>
+                  <a href="./about.html" class="custom-button mt-5"
+                    ><span>Know More</span></a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="circle2"></div>
+      </div>
+    </section>
+
+    <!-- message  -->
+    <section class="leader-message">
+     
+    
+
+      <div class="section-header">
+        <span class="cate">Message From</span>
+        <h3 class="title">Our <span class="text-yellow">Leadership</span></h3>
+      </div>
+
+      <div class="container">
+        <!-- <div class="section-title">
+          <h2>Message From Our </h2>
+          <p>Guiding young minds with love, creativity & joyful learning</p>
+        </div> -->
+
+        <div class="leader-card" style="margin-bottom: 20px" style="border-left: 5px solid #ffc107;">
+            <img
+        class="kid-right"
+        src="./assets/images/collection_of_funny_hand_drawn_little_monkeys_with_balloons_and_on_tree-[Converted].png"
+      />
+          <div class="leader-img">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ8dHuhO_25COn9Mw_YFYo3tdh0Ewgeb7Tdg&s"
+            />
+          </div>
+
+          <div class="leader-text">
+            <h3>Founder's Message</h3>
+
+            <p>
+              St. Vincent Pallotti was born in Rome on 21 April 1795. He became a
+              Catholic priest and went on to found the Society of the Catholic
+              Apostolate, commonly known as the Pallottines. He lived during a
+              time of great turmoil, marked by the deadly cholera pandemic of
+              the early 19th century and the devastation brought about by the
+              French Revolution and the Napoleonic wars. As s devoted disciple
+              of Jesus, Pallotti could not remain indifferent to the urgent
+              needs of his time. 
+            </p>
+
+            <p>
+              Deeply moved by the widespread misery and
+              poverty, as ....
+              <a href="./founder.html">Read More</a>
+            </p>
+
+            <h4>— St. Vincent Pallotti</h4>
+          </div>
+        </div>
+
+        <div class="leader-wrapper">
+          <!-- Founder -->
+
+          <div class="leader-card"  style="" id="principal-card">
+            <div class="leader-img">
+              <img
+                src="https://phs.westernquebec.ca/wp-content/uploads/2019/10/BURNS.jpg"
+              />
+            </div>
+
+            <div class="leader-text">
+              <h3>Principal’s Message</h3>
+
+              <p>
+                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Tenetur omnis, unde placeat consequatur cum libero.
+              </p>
+
+              <p>
+                Lorem ipsum dolor sit amet. Lorem, ipsum dolor Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi, dolorum!.....
+                <a href="./founder.html">Read More</a>
+              </p>
+
+              <h4>— Principal</h4>
+            </div>
+          </div>
+
+          <style>
+            * {
+              /* margin: 0;
+              padding: 0;
+              box-sizing: border-box; */
+              /* font-family: "Baloo 2", cursive; */
+            }
+
+            body {
+              /* background: #fffdf6; */
+            }
+
+            /* SECTION */
+
+            .leader-message {
+              padding: 90px 20px;
+              background: linear-gradient(180deg, #fffdf6, #ffe9c7);
+              position: relative;
+              overflow: hidden;
+            }
+
+            /* overlay */
+
+            /* .leader-message::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("./assets/images/kk.png");
+  background-size: 200px;
+  background-repeat: repeat;
+  background-position: center;
+  opacity: 0.15;
+  z-index: 1;
+  background-size: contain;
+} */
+            /* clouds background */
+
+            /* .leader-message::after {
+              content: "";
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 120px;
+              background: url("./assets/images/banner/banner-bg-shape-1.png");
+              background-size: cover;
+              opacity: 0.4;
+              background-color: #eecccc;
+            } */
+
+            .container {
+              width: 90%;
+              max-width: 1200px;
+              margin: auto;
+              position: relative;
+              z-index: 2;
+            }
+
+            /* title */
+
+            .section-title {
+              text-align: center;
+              margin-bottom: 70px;
+            }
+
+            .section-title h2 {
+              font-size: 42px;
+              color: #1d4ed8;
+              /* margin-bottom: 10px; */
+            }
+
+            .section-title p {
+              color: #666;
+              font-size: 18px;
+            }
+
+            /* wrapper */
+
+            .leader-wrapper {
+              display: flex;
+              /* flex-direction: column; */
+              gap: 20px;
+            }
+
+            /* card */
+
+            .leader-card {
+              display: flex;
+              /* align-items: center; */
+              gap: 15px;
+              background: #ffffff;
+              padding: 20px;
+              border-radius: 30px;
+              border-left: 8px solid #ffc107;
+              border-right: 8px solid #ffc107;
+              box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+              transition: 0.3s;
+              position: relative;
+              z-index: 1; /* card layer */
+              text-align: justify;
+            }
+
+            .leader-card:hover {
+              transform: translateY(-8px);
+            }
+
+            .leader-card:hover {
+              transform: translateY(-8px);
+            }
+
+            /* reverse */
+
+            .leader-card.reverse {
+              flex-direction: row-reverse;
+              border-color: #2E86C1;
+            }
+
+            /* images */
+
+            .leader-img {
+              flex: 1;
+              text-align: center;
+            }
+
+            .leader-img img {
+               width: 251px;
+    border-radius: 20px;
+    border: 6px solid #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    max-height: 296px;
+            }
+
+            /* text */
+
+            .leader-text {
+              /* flex: 2; */
+            }
+
+            .leader-text h3 {
+              font-size: 28px;
+              color: #ff7a00;
+              margin-bottom: 15px;
+            }
+
+            .leader-text p {
+              font-size: 17px;
+              line-height: 1.8;
+              color: #444;
+              margin-bottom: 10px;
+            }
+
+            .leader-text h4 {
+              margin-top: 15px;
+              font-size: 18px;
+              color: #1d4ed8;
+            }
+
+
+            #manager-card{
+              width: 50%;
+
+            }
+              #principal-card{
+                 width: 50%;
+              
+            }
+            /* floating kids decoration */
+
+            /* floating kids decoration */
+
+            .kid-left {
+              position: absolute;
+                  left: -701px;
+    bottom: -113px;
+              width: 250px;
+              z-index: 5; /* above card */
+              animation: float 3s ease-in-out infinite;
+            }
+
+            .kid-right {
+              position: absolute;
+              right: -125px;
+              top: -213px;
+                  width: 226px;
+              z-index: 5; /* above card */
+              animation: float 3s ease-in-out infinite;
+            }
+
+            /* floating animation */
+
+            @keyframes float {
+              0% {
+                transform: translateY(0px);
+              }
+              50% {
+                transform: translateY(-12px);
+              }
+              100% {
+                transform: translateY(0px);
+              }
+            }
+
+            /* responsive */
+
+            /* =========================
+TABLET RESPONSIVE
+========================= */
+
+@media(max-width:1100px){
+       .leader-wrapper {
+              display: flex;
+              flex-direction: column;
+              gap: 20px;
+            }
+}
+
+            @media (max-width: 992px) {
+                  .leader-wrapper {
+              display: flex;
+              flex-direction: column;
+              gap: 20px;
+            }
+              .container {
+                width: 95%;
+              }
+
+              .leader-card {
+                gap: 25px;
+                padding: 30px;
+              }
+
+              .leader-img img {
+                width: 180px;
+              }
+
+              .section-title h2 {
+                font-size: 36px;
+              }
+
+              .section-title p {
+                font-size: 16px;
+              }
+
+              .kid-left {
+                width: 180px;
+                        left: -35px;
+        bottom: -124px;
+              }
+
+              .kid-right {
+                width: 170px;
+                right: -44px;
+        top: -55px;
+              }
+            }
+
+            /* =========================
+MOBILE RESPONSIVE
+========================= */
+
+            @media (max-width: 768px) {
+                .leader-wrapper {
+              display: flex;
+              flex-direction: column;
+              gap: 20px;
+            }
+              .leader-message {
+                padding: 70px 15px;
+              }
+
+              .section-title {
+                margin-bottom: 40px;
+              }
+
+              .section-title h2 {
+                font-size: 30px;
+              }
+
+              .section-title p {
+                font-size: 15px;
+              }
+
+              /* stack cards */
+
+              .leader-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px;
+                gap: 20px;
+                
+              }
+
+                          #manager-card{
+              width: 100%;
+
+            }
+              #principal-card{
+                 width: 100%;
+              
+            }
+
+              .leader-card.reverse {
+                flex-direction: column;
+              }
+
+              /* image size */
+
+              .leader-img img {
+                width: 150px;
+              }
+
+              /* text */
+
+              .leader-text h3 {
+                font-size: 22px;
+              }
+
+              .leader-text p {
+                font-size: 15px;
+              }
+
+              .leader-text h4 {
+                font-size: 16px;
+              }
+
+              /* hide big decorations for mobile */
+
+              .kid-left {
+              }
+
+              .kid-right {
+                width: 120px;
+              }
+            }
+
+            /* =========================
+SMALL MOBILE
+========================= */
+
+            @media (max-width: 480px) {
+              .section-title h2 {
+                font-size: 26px;
+              }
+
+              .leader-text p {
+                font-size: 14px;
+                line-height: 1.6;
+              }
+
+              .leader-img img {
+                width: 130px;
+              }
+            }
+          </style>
+
+          <!-- Principal -->
+
+          <div class="leader-card reverse"  id="manager-card">
+            <div class="leader-img">
+              <img
+                src="https://phs.westernquebec.ca/wp-content/uploads/2019/10/BURNS.jpg"
+              />
+            </div>
+
+            <div class="leader-text">
+              <h3>Manager’s Message</h3>
+
+              <p>
+                It is with immense joy and a deep sense of gratitude to God that
+                I extend a warm welcome to you all to our beloved St. Vincent
+                Pallotti English School, Rupsera, Bhanria.
+              </p>
+
+              <p>
+                St. Vincent Pallotti, our Patron Saint, dedicated his life...
+                <a href="./manager's-msg.html">Read More</a>
+              </p>
+
+              <h4>— Fr. Sarat Kumar Nayak SAC</h4>
+            </div>
+             <img class="kid-left" src="./assets/images/guide-cloud.png" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+   <div
+  class="counter-section padding-top counter-bottom bg_img"
+  data-background="assets/images/banner/counter-bg-2.jpg"
+>
+  <div class="container">
+    <div class="row justify-content-center mb-30-none">
+
+      <!-- Students Enrolled -->
+      <div class="col-lg-4 col-md-6 col-sm-10">
+        <div class="counter-item">
+          <div class="counter-thumb">
+            <img src="assets/images/counter/counter1.png" alt="counter" />
+          </div>
+          <div class="counter-content">
+            <div class="counter-header">
+              <h2
+                class="title odometer odometer-auto-theme"
+                data-odometer-final="113"
+              >
+                113
+              </h2>
+            </div>
+            <span class="cate">Students Enrolled</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teaching Staff -->
+      <div class="col-lg-4 col-md-6 col-sm-10">
+        <div class="counter-item">
+          <div class="counter-thumb">
+            <img src="assets/images/counter/counter2.png" alt="counter" />
+          </div>
+          <div class="counter-content">
+            <div class="counter-header">
+              <h2
+                class="title odometer odometer-auto-theme"
+                data-odometer-final="5"
+              >
+                5
+              </h2>
+              <h2 class="title">+</h2>
+            </div>
+            <span class="cate">Teaching Staff</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yearly Success Rate -->
+      <div class="col-lg-4 col-md-6 col-sm-10">
+        <div class="counter-item">
+          <div class="counter-thumb">
+            <img src="assets/images/counter/counter3.png" alt="counter" />
+          </div>
+          <div class="counter-content">
+            <div class="counter-header">
+              <h2
+                class="title odometer odometer-auto-theme"
+                data-odometer-final="100"
+              >
+                100
+              </h2>
+              <h2 class="title">%</h2>
+            </div>
+            <span class="cate">Yearly Success Rate</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <!-- ==========Counter Section Ends Here========== -->
+    <section class="padding-bottom padding-top notice-area">
+      <!-- <div class="notice-overlay"></div> -->
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 col-md-8 mt--100">
+            <div class="pedagogy">
+              <div class="section-header left-style">
+                <span class="cate"
+                  >Why St. Vincent Pallotti English Medium School</span
+                >
+                <h3 class="title text-capitalize">
+                  Play <span class="text-yellow"> as you Learn</span>
+                </h3>
+              </div>
+              <div class="row justify-content-center">
+                <div
+                  class="col-sm-4 mb-3 wow fadeInLeft"
+                  data-wow-duration="1s"
+                  data-wow-delay="0.1s"
+                >
+                  <div class="row">
+                    <div class="col-12">
+                      <div class="icon bg-theme-colored1 icon-circled">
+                        <span class="fa-solid fa-sun text-white"> </span>
+                      </div>
+                      <h4>Summer Camp</h4>
+                    </div>
+                    <div>
+                      <p>
+                        They are unrestricted in their movement here, and
+                        allowed to bring out their own "Einstein & Leonardo."
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="col-sm-4 mb-3 wow fadeInLeft"
+                  data-wow-duration="1s"
+                  data-wow-delay="0.3s"
+                >
+                  <div class="row">
+                    <div class="col-12">
+                      <div class="icon bg-theme-colored2 icon-circled">
+                        <span class="fa-solid fa-snowflake text-white"> </span>
+                      </div>
+                      <h4>Winter camp</h4>
+                    </div>
+                    <div>
+                      <p>
+                        We free our kids to this camp area so that they can
+                        grasp nature's beauty with their individual learning
+                        urges.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="col-sm-4 mb-3 wow fadeInLeft"
+                  data-wow-duration="1s"
+                  data-wow-delay="0.5s"
+                >
+                  <div class="row">
+                    <div class="col-12">
+                      <div class="icon bg-theme-colored3 icon-circled">
+                        <span class="fa-solid fa-star text-white"> </span>
+                      </div>
+                      <h4>Special camp</h4>
+                    </div>
+                    <div>
+                      <p>
+                        We give the child a free experience, so they don't feel
+                        confined to a certain setting in the area.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="col-sm-4 pt-md-4 mb-3 wow fadeInLeft"
+                  data-wow-duration="1s"
+                  data-wow-delay="0.7s"
+                >
+                  <div class="row">
+                    <div class="col-12">
+                      <div class="icon bg-theme-colored4 icon-circled">
+                        <span class="fa-solid fa-heart text-white"> </span>
+                      </div>
+                      <h4>Life skill training camp</h4>
+                    </div>
+                    <div>
+                      <p>
+                        We encourage our kids to draw or paint anything they
+                        wish, it always enhances their skills of thinking.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="col-sm-4 pt-md-4 mb-3 wow fadeInLeft"
+                  data-wow-duration="1s"
+                  data-wow-delay="0.7s"
+                >
+                  <div class="row">
+                    <div class="col-12">
+                      <div class="icon bg-theme-colored1 icon-circled">
+                        <span class="fa-solid fa-user text-white"> </span>
+                      </div>
+                      <h4>Social skill training camp</h4>
+                    </div>
+                    <div>
+                      <p>
+                        We let our kids be free to interact with anyone, whoever
+                        they want since it improves their social skills.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="col-sm-4 pt-md-4 mb-3 wow fadeInLeft"
+                  data-wow-duration="1s"
+                  data-wow-delay="0.7s"
+                >
+                  <div class="row">
+                    <div class="col-12">
+                      <div class="icon bg-theme-colored2 icon-circled">
+                        <span class="fa-solid fa-comment text-white"> </span>
+                      </div>
+                      <h4>Communication skill camp</h4>
+                    </div>
+                    <div>
+                      <p>
+                        We develop our students' communication skills with
+                        various teaching ways, play, and learning methods.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="notice-board">
+              <div class="notice-board-head">
+                <h4>📢 Notice Board</h4>
+              </div>
+
+              <div class="scroll-box">
+                <ul class="event-list">
+                  <li class="event">
+                    <div class="date">
+                      <span class="day">12</span>
+                      <span class="month">Mar</span>
+                    </div>
+                    <div class="info">
+                      <p class="title">
+                        <a href="#"
+                          >Annual Examination will start from 20 March</a
+                        >
+                      </p>
+                    </div>
+                  </li>
+
+                  <!-- <li class="event">
+                    <div class="date">
+                      <span class="day">15</span>
+                      <span class="month">Mar</span>
+                    </div>
+                    <br/>
+                    <div class="info">
+                      <p class="title">
+                        <a href="#">Parents Teachers Meeting on 25 March</a>
+                      </p>
+                    </div>
+                  </li> -->
+
+                  <li class="event">
+                    <div class="date">
+                      <span class="day">18</span>
+                      <span class="month">Mar</span>
+                    </div>
+                    <div class="info">
+                      <p class="title">
+                        <a href="#"
+                          >School will remain closed on Holi Festival</a
+                        >
+                      </p>
+                    </div>
+                  </li>
+
+                  <li class="event">
+                    <div class="date">
+                      <span class="day">18</span>
+                      <span class="month">Mar</span>
+                    </div>
+                    <div class="info">
+                      <p class="title">
+                        <a href="#"
+                          >School will remain closed on Holi Festival</a
+                        >
+                      </p>
+                    </div>
+                  </li>
+
+                  <li class="event">
+                    <div class="date">
+                      <span class="day">22</span>
+                      <span class="month">Mar</span>
+                    </div>
+                    <div class="info">
+                      <p class="title">
+                        <a href="#">New Admission Forms Available in Office</a>
+                      </p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      /* Scroll container */
+      .scroll-box {
+        height: 250px;
+        overflow: hidden;
+        position: relative;
+        padding: 10px;
+      }
+
+      /* Scrolling animation */
+      .scroll-box ul {
+        position: absolute;
+        width: 100%;
+        animation: scrollUp 12s linear infinite;
+      }
+
+      /* Pause on hover */
+      .scroll-box:hover ul {
+        animation-play-state: paused;
+      }
+
+      /* Keyframes */
+      @keyframes scrollUp {
+        0% {
+          top: 100%;
+        }
+        100% {
+          top: -100%;
+        }
+      }
+    </style>
+
+    <section class="facility-area">
+      <div class="pagetwo activities">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-7 col-xl-6 px-0">
+              <div class="padding-bottom padding-top bg_img">
+                <div class="facility-container">
+                  <div class="cl-white section-header left-style">
+                    <span class="cate">School Facilities</span>
+                    <h3 class="title">
+                      Every Day Care
+                      <span class="text-yellow"> For Your Children</span>
+                    </h3>
+                    <p>
+                      We do the best care of our kids just like they get from
+                      their home, in our kindergarten. A place where your kid
+                      would love to stay.
+                    </p>
+                  </div>
+                  <div class="facility-wrapper">
+                    <div class="facility-item">
+                      <div class="facility-inner">
+                        <div class="facility-thumb">
+                          <img
+                            src="assets/images/facilities/facility1.png"
+                            alt="facility"
+                          />
+                        </div>
+                        <h6 class="title">Clean Playgrounds</h6>
+                      </div>
+                    </div>
+                    <div class="facility-item">
+                      <div class="facility-inner">
+                        <div class="facility-thumb">
+                          <img
+                            src="assets/images/facilities/facility2.png"
+                            alt="facility"
+                          />
+                        </div>
+                        <h6 class="title">Transport</h6>
+                      </div>
+                    </div>
+
+                    <div class="facility-item">
+                      <div class="facility-inner">
+                        <div class="facility-thumb">
+                          <img
+                            src="assets/images/facilities/facility4.png"
+                            alt="facility"
+                          />
+                        </div>
+                        <h6 class="title">Colorful Classes</h6>
+                      </div>
+                    </div>
+                    <div class="facility-item">
+                      <div class="facility-inner">
+                        <div class="facility-thumb">
+                          <img
+                            src="assets/images/facilities/facility5.png"
+                            alt="facility"
+                          />
+                        </div>
+                        <h6 class="title">Positive Learning</h6>
+                      </div>
+                    </div>
+                    <div class="facility-item">
+                      <div class="facility-inner">
+                        <div class="facility-thumb">
+                          <img
+                            src="assets/images/facilities/facility6.png"
+                            alt="facility"
+                          />
+                        </div>
+                        <h6 class="title">Fun With Games</h6>
+                      </div>
+                    </div>
+                    <div class="facility-item">
+                      <div class="facility-inner">
+                        <div class="facility-thumb before-me">
+                          <img
+                            src="assets/images/facilities/facility3.png"
+                            alt="facility"
+                          />
+                        </div>
+                        <h6 class="title">Safe & Secure Campus</h6>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5 col-xl-6">
+              <img
+                src="./assets/images/feature/facility-monkey.png"
+                alt=""
+                class="img-fluid w-100"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========Gallery Section Starts Here========== -->
+    <section class="gallery-section">
+      <div class="container padding-top padding-bottom">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="section-header">
+              <span class="cate">Photo Gallery</span>
+              <h3 class="title">
+                Our <span class="text-yellow"> Events Gallery</span>
+              </h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="row justify-content-center mb--40--50">
+          <!-- Gallery Item 1 -->
+          <div class="col-xl-4 col-md-6 col-sm-10">
+            <div class="gallery-item">
+              <div class="gallery-inner">
+                <div class="gallery-thumb">
+                  <a href="#">
+                    <img
+                      src="./imageGalleryFiles/gallary1.jpeg"
+                      alt="gallery"
+                    />
+                  </a>
+                </div>
+                <div class="gallery-content">
+                  <h6 class="title">Annual Function</h6>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gallery Item 2 -->
+          <div class="col-xl-4 col-md-6 col-sm-10">
+            <div class="gallery-item">
+              <div class="gallery-inner">
+                <div class="gallery-thumb">
+                  <a href="#">
+                    <img
+                      src="./imageGalleryFiles/gallary2.jpeg"
+                      alt="gallery"
+                    />
+                  </a>
+                </div>
+                <div class="gallery-content">
+                  <h6 class="title">Republic Day</h6>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gallery Item 3 -->
+          <div class="col-xl-4 col-md-6 col-sm-10">
+            <div class="gallery-item">
+              <div class="gallery-inner">
+                <div class="gallery-thumb">
+                  <a href="#">
+                    <img
+                      src="./imageGalleryFiles/gallary3.jpeg"
+                      alt="gallery"
+                    />
+                  </a>
+                </div>
+                <div class="gallery-content">
+                  <h6 class="title">Fancy Dress</h6>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gallery Item 4 -->
+          <div class="col-xl-4 col-md-6 col-sm-10">
+            <div class="gallery-item">
+              <div class="gallery-inner">
+                <div class="gallery-thumb">
+                  <a href="#">
+                    <img
+                      src="./imageGalleryFiles/gallary4.jpeg"
+                      alt="gallery"
+                    />
+                  </a>
+                </div>
+                <div class="gallery-content">
+                  <h6 class="title">Republic Day</h6>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gallery Item 5 -->
+          <div class="col-xl-4 col-md-6 col-sm-10">
+            <div class="gallery-item">
+              <div class="gallery-inner">
+                <div class="gallery-thumb">
+                  <a href="#">
+                    <img
+                      src="./imageGalleryFiles/gallary5.jpeg"
+                      alt="gallery"
+                    />
+                  </a>
+                </div>
+                <div class="gallery-content">
+                  <h6 class="title">Fancy Dress</h6>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gallery Item 6 -->
+          <div class="col-xl-4 col-md-6 col-sm-10">
+            <div class="gallery-item">
+              <div class="gallery-inner">
+                <div class="gallery-thumb">
+                  <a href="#">
+                    <img
+                      src="./imageGalleryFiles/gallary6.jpeg"
+                      alt="gallery"
+                    />
+                  </a>
+                </div>
+                <div class="gallery-content">
+                  <h6 class="title">School Classroom</h6>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <img
+        src="./assets/images/banner/banner-bg-shape-1.png"
+        class="img-fluid"
+        alt=""
+      />
+    </section>
+    <!-- ==========Gallery Section Ends Here========== -->
+
+    <!-- ===============Events Carusel start================== -->
+    <section>
+      <div class="container news-ss">
+        <div class="section-header">
+          <span class="cate">News &amp; Events</span>
+          <h3 class="title">
+            Our <span class="text-yellow"> News &amp; Events</span>
+          </h3>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12">
+            <div id="news-slider" class="owl-carousel">
+              <!-- News Item 1 -->
+              <div class="post-slide">
+                <div class="post-img">
+                  <img
+                    src="./imageGalleryFiles/WhatsApp Image 2026-03-11 at 4.58.47 PM.jpeg"
+                  />
+                  <a href="./newsDetails.html" class="over-layer">
+                    <i class="fa fa-link"></i>
+                  </a>
+                </div>
+
+                <div class="post-content">
+                  <div class="post-top">
+                    <h5 class="title">
+                      <a
+                        href="./imageGalleryFiles/WhatsApp Image 2026-03-11 at 4.58.47 PM.jpeg"
+                      >
+                        Annual Sports Day Celebration
+                      </a>
+                    </h5>
+
+                    <div class="post-meta cate">
+                      <i class="far fa-calendar"></i> 10 March 2026
+                      <a href="#"><i class="fas fa-user"></i> Admin</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- News Item 2 -->
+              <div class="post-slide">
+                <div class="post-img">
+                  <img src="./imageGalleryFiles/gallary6.jpeg" alt="News-img" />
+                  <a href="./newsDetails.html" class="over-layer">
+                    <i class="fa fa-link"></i>
+                  </a>
+                </div>
+
+                <div class="post-content">
+                  <div class="post-top">
+                    <h5 class="title">
+                      <a href="./newsDetails.html">
+                        Summer Camp Registration Open
+                      </a>
+                    </h5>
+
+                    <div class="post-meta cate">
+                      <i class="far fa-calendar"></i> 15 March 2026
+                      <a href="#"><i class="fas fa-user"></i> Admin</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- News Item 3 -->
+              <div class="post-slide">
+                <div class="post-img">
+                  <img src="./imageGalleryFiles/gallary3.jpeg" alt="News-img" />
+                  <a href="./newsDetails.html" class="over-layer">
+                    <i class="fa fa-link"></i>
+                  </a>
+                </div>
+
+                <div class="post-content">
+                  <div class="post-top">
+                    <h5 class="title">
+                      <a href="./imageGalleryFiles/gallary4.jpeg">
+                        Kids Art Competition
+                      </a>
+                    </h5>
+
+                    <div class="post-meta cate">
+                      <i class="far fa-calendar"></i> 20 March 2026
+                      <a href="#"><i class="fas fa-user"></i> Admin</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      $(document).ready(function () {
+        $("#news-slider").owlCarousel({
+          items: 3,
+          loop: true,
+          margin: 20,
+          nav: true,
+          dots: false,
+          autoplay: true,
+          autoplayTimeout: 3000,
+          autoplayHoverPause: true,
+
+          responsive: {
+            0: {
+              items: 1,
+            },
+            600: {
+              items: 2,
+            },
+            1000: {
+              items: 3,
+            },
+          },
+        });
+      });
+    </script>
+
+    <style>
+      .owl-nav button {
+        background: #ffc107 !important;
+        color: #000 !important;
+        font-size: 20px !important;
+        padding: 8px 15px !important;
+        margin: 5px;
+        border-radius: 5px;
+      }
+
+      .owl-nav button:hover {
+        background: #fff !important;
+        color: #000 !important;
+      }
+    </style>
+    <!-- ===============Events Carusel end================== -->
+
+    <img
+      src="./assets/images/footer/footer-img-6.png"
+      alt=""
+      class="img-fluid w-100"
+    />
+
+    <style>
+      /* Footer default color */
+      .custom-footer a,
+      .custom-footer li,
+      .custom-footer i,
+      .custom-footer p {
+        color: #ffffff;
+        transition: all 0.3s ease;
+      }
+
+      /* Hover effect */
+      .custom-footer a:hover,
+      .custom-footer li:hover,
+      .custom-footer li:hover i,
+      .custom-footer li:hover a {
+        color: #ffc107; /* yellow */
+      }
+
+      /* Optional smooth slide for links */
+      .custom-footer ul li a:hover {
+        transform: translateX(10px);
+      }
+
+      /* Social icon hover */
+      .social-footer li a:hover {
+        background: #ffc107;
+        color: #000;
+        transform: translateY(-3px);
+      }
+    </style>
+
+    <footer class="custom-footer">
+      <div class="footer-top">
+        <div class="container">
+          <div class="row gy-4 mb--50">
+            <div class="col-lg-4 col-md-6">
+              <div class="footer-widget widget-about">
+                <img
+                  src="./assets/images/logo/cropped_circle_image.png"
+                  alt=""
+                  class="mb-3"
+                  width="120"
+                />
+
+                <p>
+                  St. Vincent Pallotti English Medium School is committed to
+                  providing quality education, nurturing young minds, and
+                  building strong moral values for a brighter future.
+                </p>
+
+                <ul class="footer-info mt-3">
+                  <li>
+                    <i class="fa-solid fa-graduation-cap"></i> Nursery to Class
+                    2
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-book"></i> Modern Teaching Methods
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-users"></i> Experienced Teachers
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-school"></i> Safe & Friendly
+                    Environment
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+              <div class="footer-widget widget-blog">
+                <h5 class="title mt-lg-5">About</h5>
+                <ul>
+                  <li><a href="about-us.html">About Us</a></li>
+                  <li><a href="mission-vision.html">Mission & Vision</a></li>
+                  <li>
+                    <a href="principal-message.html">Principal’s Message</a>
+                  </li>
+                  <li><a href="founder.html">Our Founder</a></li>
+                  <li><a href="manager-message.html">Manager Message</a></li>
+                  <li>
+                    <a href="management-committee.html">Management Committee</a>
+                  </li>
+                  <li><a href="gallery.html">Gallery</a></li>
+
+                  <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+              <div class="footer-widget widget-blog">
+                <h5 class="title mt-lg-5">Important Links</h5>
+                <ul>
+                  <li><a href="admission.html">Admission</a></li>
+                  <li><a href="">Recognition</a></li>
+                  <li><a href="fees-structure.html">Fees Structure</a></li>
+
+                  <li>
+                    <a href="rules-regulation.html">Rules & Regulation</a>
+                  </li>
+
+                  <li>
+                    <a href="teaching-staff.html">Teaching & Non – Teaching</a>
+                  </li>
+                  <li><a href="recognition.html">Recognition</a></li>
+                  <li><a href="transport.html">Transport</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 pl-xl-4">
+              <h5 class="title mt-lg-5">Contact Us</h5>
+
+              <ul class="contact">
+                <li>
+                  <i class="fa-solid fa-envelope"></i>
+                  <a href="mailto:abc@gmail.com">abc@gmail.com</a>
+                </li>
+
+                <li>
+                  <i class="fa-solid fa-phone"></i>
+                  <a href="tel:+91123456789">+91 123456789</a>
+                </li>
+
+                <li>
+                  <i class="fas fa-home"></i>
+                  St. Vincent Pallotti English Medium School,<br />
+                  Rupsera, Bhanria, Jashpur, Chhattisgarh – 496224
+                </li>
+
+                <li>
+                  <i class="fa-solid fa-clock"></i>
+                  School Timing: 8:00 AM – 2:30 PM
+                </li>
+
+                <li>
+                  <i class="fa-solid fa-user"></i>
+                  Office Hours: 9:00 AM – 4:00 PM
+                </li>
+              </ul>
+
+              <p class="mt-3">
+                <strong>School Motto:</strong>
+                "Go Forth to Serve"
+              </p>
+
+              <a href="admission.html" class="btn btn-warning mt-2">
+                Apply for Admission
+              </a>
+
+              <ul class="social social-footer mt-3">
+                <li>
+                  <a href="#"><i class="fab fa-facebook-f"></i></a>
+                </li>
+                <li>
+                  <a href="#"><i class="fab fa-twitter"></i></a>
+                </li>
+                <li>
+                  <a href="#"><i class="fab fa-instagram"></i></a>
+                </li>
+                <li>
+                  <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </li>
+                <li>
+                  <a href="#"><i class="fab fa-youtube"></i></a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-img">
+        <img
+          src="./assets/images/boy-footer.png"
+          alt=""
+          class="img-fluid w-100"
+        />
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-6 col-12">
+              <p class="text-start">
+                &copy; 2026 St. Vincent Pallotti English Medium School.All
+                Rights Reserved.
+              </p>
+            </div>
+            <div class="col-md-6 col-12">
+              <p class="text-right">
+                Designed & Developed By
+                <a href="https://www.maraktechnologies.com/" target="_blank"
+                  >Marak Technologies Pvt.Ltd.</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- ===============On Load Modal Start=================== -->
+    <div id="myModal" class="modal fade franchise-modal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <!-- <div class="modal-header">
+            <h5 class="modal-title">start your own Genx Kids!!</h5>
+           
+          </div> -->
+          <div class="modal-body pop-center">
+            <!-- <form action="...">
+              <div class="row">
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <input type="text" placeholder="Enter Your name" />
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <input type="text" placeholder="Enter Your Phone Number" />
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <input
+                      type="Email"
+                      placeholder="Enter Your Email Address"
+                    />
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <select name="state" id="state" class="">
+                      <option value="" selected disabled>Select State</option>
+                      <option value="Andhra Pradesh">Andhra Pradesh</option>
+                      <option value="Andaman and Nicobar Islands">
+                        Andaman and Nicobar Islands
+                      </option>
+                      <option value="Arunachal Pradesh">
+                        Arunachal Pradesh
+                      </option>
+                      <option value="Assam">Assam</option>
+                      <option value="Bihar">Bihar</option>
+                      <option value="Chandigarh">Chandigarh</option>
+                      <option value="Chhattisgarh">Chhattisgarh</option>
+                      <option value="Dadar and Nagar Haveli">
+                        Dadar and Nagar Haveli
+                      </option>
+                      <option value="Daman and Diu">Daman and Diu</option>
+                      <option value="Delhi">Delhi</option>
+                      <option value="Lakshadweep">Lakshadweep</option>
+                      <option value="Puducherry">Puducherry</option>
+                      <option value="Goa">Goa</option>
+                      <option value="Gujarat">Gujarat</option>
+                      <option value="Haryana">Haryana</option>
+                      <option value="Himachal Pradesh">Himachal Pradesh</option>
+                      <option value="Jammu and Kashmir">
+                        Jammu and Kashmir
+                      </option>
+                      <option value="Jharkhand">Jharkhand</option>
+                      <option value="Karnataka">Karnataka</option>
+                      <option value="Kerala">Kerala</option>
+                      <option value="Madhya Pradesh">Madhya Pradesh</option>
+                      <option value="Maharashtra">Maharashtra</option>
+                      <option value="Manipur">Manipur</option>
+                      <option value="Meghalaya">Meghalaya</option>
+                      <option value="Mizoram">Mizoram</option>
+                      <option value="Nagaland">Nagaland</option>
+                      <option value="Odisha">Odisha</option>
+                      <option value="Punjab">Punjab</option>
+                      <option value="Rajasthan">Rajasthan</option>
+                      <option value="Sikkim">Sikkim</option>
+                      <option value="Tamil Nadu">Tamil Nadu</option>
+                      <option value="Telangana">Telangana</option>
+                      <option value="Tripura">Tripura</option>
+                      <option value="Uttar Pradesh">Uttar Pradesh</option>
+                      <option value="Uttarakhand">Uttarakhand</option>
+                      <option value="West Bengal">West Bengal</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <input type="text" placeholder="Enter Your City" />
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <input type="text" placeholder="Enter Your Pincode" />
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-lg-12">
+                  <p>
+                    <span class="color-red">*</span> Are You Willing To Invest
+                    5-8 Lacs
+                  </p>
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="inlineRadioOptions"
+                      id="inlineRadio1"
+                      value="option1"
+                    />
+                    <label class="form-check-label" for="inlineRadio1"
+                      >Yes</label
+                    >
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="inlineRadioOptions"
+                      id="inlineRadio2"
+                      value="option2"
+                    />
+                    <label class="form-check-label" for="inlineRadio2"
+                      >No</label
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-lg-12">
+                  <p>
+                    <span class="color-red">*</span> Do you have a place minimum
+                    of 2500 sq.ft.
+                  </p>
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="inlineRadioOptions"
+                      id="inlineRadio1"
+                      value="option1"
+                    />
+                    <label class="form-check-label" for="inlineRadio1"
+                      >Yes</label
+                    >
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="inlineRadioOptions"
+                      id="inlineRadio2"
+                      value="option2"
+                    />
+                    <label class="form-check-label" for="inlineRadio2"
+                      >No</label
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-lg-4">
+                  <input type="text" placeholder="AbCdEf" />
+                </div>
+                <div class="col-lg-2"></div>
+                <div class="col-lg-6">
+                  <input type="text" placeholder="Enter Capcha As Displayed" />
+                </div>
+              </div>
+            </form> -->
+            <button
+              type="button"
+              class="btn-close close-btn-modal"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+            <a href="whygenx.php">
+              <img
+                src="./assets/images/genx-popup.png"
+                alt="GenX Pop-Up"
+                class="img-fluid"
+            /></a>
+          </div>
+          <!-- <div class="modal-footer d-flex justify-content-center">
+            <button type="submit" class="custom-button">
+              <span>SUBMIT</span>
+            </button>
+          </div> -->
+        </div>
+      </div>
+    </div>
+    <!-- ===============On Load Modal End=================== -->
+
+    <!--onclick Modal -->
+    <div
+      class="modal fade"
+      id="exampleModal"
+      tabindex="-1"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header custom-div-color">
+            <h5 class="modal-title">Enquiry now !!</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form action="...">
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="mb-3">
+                    <label for="exampleFormControlInput1" class="form-label"
+                      >Enter Your Children Name
+                    </label>
+                    <input
+                      type=""
+                      class="form-control"
+                      placeholder="kallol dey sarkar"
+                    />
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="mb-3 input-section">
+                    <label for="birthday">Children Age:</label>
+                    <input type="number" min="0" placeholder="E.g 1.7" />
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group mb-3">
+                    <label for="birthday">Select Class:</label>
+                    <select name="state" id="state" class="">
+                      <option value="" selected disabled>Select Class</option>
+                      <option value="Play Group">Play Group</option>
+                      <option value="Nursery">Nursery</option>
+                      <option value="LKG">LKG</option>
+                      <option value="UKG">UKG</option>
+                      <option value="Creche">Creche</option>
+                      <option value="Day-Care">Day-Care</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-lg-6">
+                  <div class="mb-3">
+                    <label for="exampleFormControlInput1" class="form-label"
+                      >Enter Your Mobile No:</label
+                    >
+                    <input
+                      type=""
+                      class="form-control"
+                      placeholder="Enter Your Mobile No"
+                    />
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="pop-up-custom-mt">
+                    <button type="submit" class="pop-up-custom-btn">
+                      Send Otp
+                    </button>
+                  </div>
+                </div>
+                <div class="col-md-12 mt-3 justify-content-center">
+                  <button type="submit" class="pop-up-custom-btn">
+                    SUBMIT
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--onclick Modal -->
+
+    <!-- Download Worksheet -->
+
+    <div
+      class="modal fade"
+      id="downloadWorksheer"
+      tabindex="-1"
+      aria-labelledby="downloadWorksheer"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">
+              Download Free Worksheer
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form action="#" method="post">
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="mb-3">
+                    <label for="exampleFormControlInput1" class="form-label"
+                      >Enter Your Name
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Enter Your Name"
+                    />
+                  </div>
+                </div>
+                <div class="col-lg-12">
+                  <div class="mb-3">
+                    <label for="exampleFormControlInput1" class="form-label"
+                      >Enter Your Phone
+                    </label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      placeholder="Enter Your Name"
+                    />
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button type="button" class="btn btn-primary">Submit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const counters = document.querySelectorAll(".odometer");
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counter = entry.target;
+          const target = +counter.getAttribute("data-odometer-final");
+          
+          let count = 0;
+          const speed = target / 200; // smaller = slower
+
+          const updateCount = () => {
+            if (count < target) {
+              count += speed;
+              counter.innerText = Math.ceil(count);
+              requestAnimationFrame(updateCount);
+            } else {
+              counter.innerText = target;
+            }
+          };
+
+          updateCount();
+          obs.unobserve(counter); // run only once
+        }
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => observer.observe(counter));
+  });
+</script>
+
+    <!-- Download Worksheet -->
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <script src="assets/js/jquery.js"></script>
+    <script src="assets/js/modernizr-3.6.0.min.js"></script>
+    <script src="assets/js/plugins.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/progress.js"></script>
+    <script src="assets/js/isotope.pkgd.min.js"></script>
+    <script src="assets/js/magnific-popup.min.js"></script>
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/viewport.jquery.js"></script>
+    <script src="assets/js/odometer.min.js"></script>
+    <script src="assets/js/nice-select.js"></script>
+    <script src="assets/js/bubble.js"></script>
+    <script src="assets/js/slick.min.js"></script>
+    <!-- <script src="../../maps/api/js?key=AIzaSyCo_pcAdFNbTDCAvMwAD19oRTuEmb9M50c"></script> -->
+    <script src="assets/js/map.js"></script>
+    <script src="assets/js/main.js"></script>
+    <!-- <script src='https://cdnjs.cloudflare.com/ajax/libs/owl-carousel/1.3.3/owl.carousel.min.js'></script> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <!-- bubble cursor -->
+    <script type="text/javascript" src="http://www.freewebs.com/p.js"></script>
+
+    <!-- REVOLUTION JS FILES -->
+    <script src="assets/js/revolution-slider/js/revolution.tools.min.js"></script>
+    <script src="assets/js/revolution-slider/js/rs6.min.js"></script>
+    <script src="assets/js/revolution-slider/extra-rev-slider1.js"></script>
+
+    <link rel="stylesheet" href="assets/js/revolution-slider/css/rs6.css" />
+
+    <script src="assets/js/revolution-slider/js/revolution.tools.min.js"></script>
+    <script src="assets/js/revolution-slider/js/rs6.min.js"></script>
+    <script>
+      function clickEvent(first, last) {
+        if (first.value.length) {
+          document.getElementById(last).focus();
+        }
+      }
+    </script>
+    <script>
+      jQuery("#news-slider").owlCarousel({
+        autoplay: true,
+        rewind: true,
+        margin: 20,
+
+        responsiveClass: true,
+        autoHeight: true,
+        autoplayTimeout: 7000,
+        smartSpeed: 800,
+        nav: true,
+        responsive: {
+          0: {
+            items: 1,
+          },
+
+          600: {
+            items: 3,
+          },
+
+          1024: {
+            items: 3,
+          },
+
+          1366: {
+            items: 3,
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

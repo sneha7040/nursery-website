@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- ========== RECOGNITION & ACHIEVEMENTS SECTION ========== -->
+<style>
+  /* recognition styles (prefix: rec-) */
+  .rec-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 20px;
+    text-align: center;
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    position: relative;
+    z-index: 10;
+  }
+
+  .rec-title {
+    font-size: 3rem;
+    color: #fef9e7;
+    text-shadow: 4px 4px 0 #f9a825, 6px 6px 0 rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+  }
+
+  .rec-subtitle {
+    font-size: 1.3rem;
+    color: #fff9c4;
+    background: #f57f17;
+    display: inline-block;
+    padding: 0.3rem 1.8rem;
+    border-radius: 40px;
+    margin-bottom: 50px;
+    box-shadow: 0 6px 0 #bf360c;
+  }
+
+  .rec-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .rec-card {
+    background: #fffef7;
+    border-radius: 30px;
+    padding: 25px;
+    width: 280px;
+    box-shadow: 0 12px 0 #bcaaa4, 0 10px 20px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    border: 3px solid #ffe082;
+    cursor: pointer;
+  }
+
+  .rec-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 0 #bcaaa4, 0 15px 25px rgba(0,0,0,0.2);
+  }
+
+  .rec-icon {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    color: #f57c00;
+  }
+
+  .rec-card h3 {
+    font-size: 1.8rem;
+    color: #5d4037;
+    margin-bottom: 10px;
+  }
+
+  .rec-badge {
+    background: #ffecb3;
+    display: inline-block;
+    padding: 0.2rem 1rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    color: #bf360c;
+    margin-bottom: 15px;
+  }
+
+  .rec-description {
+    font-size: 1rem;
+    color: #795548;
+    line-height: 1.4;
+    margin-bottom: 20px;
+  }
+
+  .rec-pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffb74d;
+    color: #5d4037;
+    padding: 8px 16px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: 0.2s;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .rec-pdf-btn:hover {
+    background: #ffa000;
+    transform: scale(1.02);
+  }
+
+  /* PDF Modal (lightbox) */
+  .rec-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rec-modal-content {
+    background: #fffef7;
+    width: 90%;
+    max-width: 900px;
+    height: 85vh;
+    border-radius: 30px;
+    border: 8px solid #ffe082;
+    box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rec-close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    color: #f57f17;
+    background: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+
+  .rec-close-modal:hover {
+    background: #ffb74d;
+    color: white;
+  }
+
+  .rec-pdf-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  @media (max-width: 700px) {
+    .rec-title { font-size: 2.2rem; }
+    .rec-subtitle { font-size: 1rem; }
+    .rec-card { width: 240px; }
+    .rec-icon { font-size: 2.8rem; }
+    .rec-card h3 { font-size: 1.5rem; }
+  }
+</style>
+
+<div class="rec-section">
+  <h2 class="rec-title">🏆 Our Recognitions 🏆</h2>
+  <div class="rec-subtitle">Proud Moments & Awards</div>
+
+  <div class="rec-grid">
+    <!-- Recognition 1: Best Nursery Award -->
+    <div class="rec-card">
+      <div class="rec-icon">🏅</div>
+      <h3>Best Nursery Award</h3>
+      <div class="rec-badge">2024 – Education Excellence</div>
+      <div class="rec-description">
+        Awarded by the City Education Board for outstanding early childhood programs.
+      </div>
+      <button class="rec-pdf-btn" data-pdf="https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf">
+        <i class="fas fa-file-pdf"></i> View Certificate
+      </button>
+    </div>
+
+    <!-- Recognition 2: Green School Initiative -->
+    <div class="rec-card">
+      <div class="rec-icon">🌿</div>
+      <h3>Green School Champion</h3>
+      <div class="rec-badge">2023 – Eco-Friendly Campus</div>
+      <div class="rec-description">
+        Recognized for sustainable practices and eco-conscious learning spaces.
+      </div>
+      <button class="rec-pdf-btn" data-pdf="https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf">
+        <i class="fas fa-file-pdf"></i> View Certificate
+      </button>
+    </div>
+
+    <!-- Recognition 3: Parent's Choice Award -->
+    <div class="rec-card">
+      <div class="rec-icon">❤️</div>
+      <h3>Parent’s Choice Award</h3>
+      <div class="rec-badge">2022 – Community Favorite</div>
+      <div class="rec-description">
+        Voted #1 nursery by parents for nurturing environment and joyful learning.
+      </div>
+      <button class="rec-pdf-btn" data-pdf="https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf">
+        <i class="fas fa-file-pdf"></i> View Certificate
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PDF Modal (hidden initially) -->
+<div id="recPdfModal" class="rec-modal">
+  <div class="rec-modal-content">
+    <span class="rec-close-modal">&times;</span>
+    <iframe id="recPdfFrame" class="rec-pdf-frame" src=""></iframe>
+  </div>
+</div>
+
+<!-- Include Font Awesome if not already present -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<script>
+  (function() {
+    // Get all PDF buttons
+    const btns = document.querySelectorAll('.rec-pdf-btn');
+    const modal = document.getElementById('recPdfModal');
+    const pdfFrame = document.getElementById('recPdfFrame');
+    const closeBtn = modal.querySelector('.rec-close-modal');
+
+    // Open modal with the PDF from data-pdf attribute
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pdfUrl = btn.getAttribute('data-pdf');
+        pdfFrame.src = pdfUrl;
+        modal.style.display = 'flex';
+      });
+    });
+
+    // Close modal
+    closeBtn.addEventListener('click', () => {
+      modal.style.display = 'none';
+      pdfFrame.src = ''; // stop loading
+    });
+
+    // Click outside modal to close
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+        pdfFrame.src = '';
+      }
+    });
+  })();
+</script>
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <script src="assets/js/jquery.js"></script>
+    <script src="assets/js/modernizr-3.6.0.min.js"></script>
+    <script src="assets/js/plugins.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/progress.js"></script>
+    <script src="assets/js/isotope.pkgd.min.js"></script>
+    <script src="assets/js/magnific-popup.min.js"></script>
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/viewport.jquery.js"></script>
+    <script src="assets/js/odometer.min.js"></script>
+    <script src="assets/js/nice-select.js"></script>
+    <script src="assets/js/bubble.js"></script>
+    <script src="assets/js/slick.min.js"></script>
+    <!-- <script src="../../maps/api/js?key=AIzaSyCo_pcAdFNbTDCAvMwAD19oRTuEmb9M50c"></script> -->
+    <script src="assets/js/map.js"></script>
+    <script src="assets/js/main.js"></script>
+    <!-- <script src='https://cdnjs.cloudflare.com/ajax/libs/owl-carousel/1.3.3/owl.carousel.min.js'></script> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <!-- bubble cursor -->
+    <script type="text/javascript" src="http://www.freewebs.com/p.js"></script>
+
+    <!-- REVOLUTION JS FILES -->
+    <script src="assets/js/revolution-slider/js/revolution.tools.min.js"></script>
+    <script src="assets/js/revolution-slider/js/rs6.min.js"></script>
+    <script src="assets/js/revolution-slider/extra-rev-slider1.js"></script>
+
+    <link rel="stylesheet" href="assets/js/revolution-slider/css/rs6.css" />
+
+    <script src="assets/js/revolution-slider/js/revolution.tools.min.js"></script>
+    <script src="assets/js/revolution-slider/js/rs6.min.js"></script>
+</body>
+</html>

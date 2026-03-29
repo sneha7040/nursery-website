@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<!-- ========== CO-CURRICULAR ACTIVITIES SECTION (with image sliders) ========== -->
+<style>
+  /* Co-Curricular styles (prefix: cc-) */
+  .cc-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 20px;
+    text-align: center;
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    position: relative;
+    z-index: 10;
+  }
+
+  .cc-title {
+    font-size: 3rem;
+    color: #fef9e7;
+    text-shadow: 4px 4px 0 #f9a825, 6px 6px 0 rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+  }
+
+  .cc-subtitle {
+    font-size: 1.3rem;
+    color: #fff9c4;
+    background: #f57f17;
+    display: inline-block;
+    padding: 0.3rem 1.8rem;
+    border-radius: 40px;
+    margin-bottom: 50px;
+    box-shadow: 0 6px 0 #bf360c;
+  }
+
+  .cc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 35px;
+    margin-top: 20px;
+  }
+
+  .cc-card {
+    background: #fffef7;
+    border-radius: 35px 35px 30px 30px;
+    padding: 0 0 30px;
+    box-shadow: 0 12px 0 #bcaaa4, 0 10px 20px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    border: 3px solid #ffe082;
+    transform: translateY(0);
+    overflow: hidden;
+  }
+
+  .cc-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 0 #bcaaa4, 0 18px 25px rgba(0,0,0,0.2);
+  }
+
+  /* ---------- SLIDER STYLES ---------- */
+  .cc-slider {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 32px 32px 15px 15px;
+    background: #f5e6d3;
+  }
+
+  .cc-slides {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s ease-in-out;
+  }
+
+  .cc-slide {
+    flex: 0 0 100%;
+    height: 100%;
+  }
+
+  .cc-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* slider buttons */
+  .cc-slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 240, 0.8);
+    color: #f57f17;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+
+  .cc-slider-btn:hover {
+    background: #ffb74d;
+    color: white;
+  }
+
+  .cc-prev {
+    left: 10px;
+  }
+
+  .cc-next {
+    right: 10px;
+  }
+
+  /* dots indicator */
+  .cc-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    z-index: 5;
+  }
+
+  .cc-dot {
+    width: 8px;
+    height: 8px;
+    background: rgba(255, 255, 240, 0.6);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .cc-dot.active {
+    background: #f57f17;
+    transform: scale(1.2);
+  }
+
+  /* icon that overlaps the slider */
+  .cc-icon {
+    font-size: 2.8rem;
+    background: #fffef7;
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    border-radius: 50%;
+    margin: -35px auto 15px;
+    position: relative;
+    z-index: 6;
+    box-shadow: 0 5px 0 #ffb74d;
+    border: 3px solid #ffe082;
+  }
+
+  .cc-card h3 {
+    font-size: 1.8rem;
+    color: #5d4037;
+    margin: 10px 0 10px;
+  }
+
+  .cc-desc {
+    font-size: 1rem;
+    color: #795548;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    padding: 0 15px;
+  }
+
+  .cc-fact {
+    font-size: 0.9rem;
+    color: #f57c00;
+    background: #ffecb3;
+    display: inline-block;
+    padding: 0.2rem 1rem;
+    border-radius: 50px;
+    margin-top: 10px;
+  }
+
+  /* decorative stars */
+  .cc-star {
+    position: absolute;
+    font-size: 1.2rem;
+    color: #ffb74d;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .cc-star1 { top: 20px; left: 10%; animation: float 4s infinite; }
+  .cc-star2 { bottom: 30px; right: 12%; animation: float 5s infinite reverse; }
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+  }
+
+  @media (max-width: 700px) {
+    .cc-title { font-size: 2.2rem; }
+    .cc-subtitle { font-size: 1rem; }
+    .cc-card h3 { font-size: 1.5rem; }
+    .cc-slider { height: 170px; }
+    .cc-icon { width: 60px; height: 60px; line-height: 60px; font-size: 2.2rem; margin-top: -30px; }
+  }
+</style>
+
+<div class="cc-section">
+  <h2 class="cc-title">🎨 Beyond the Classroom 🎶</h2>
+  <div class="cc-subtitle">Fun Activities That Spark Creativity</div>
+
+  <div class="cc-grid" id="ccGrid">
+    <!-- Activity 1: Art & Craft -->
+    <div class="cc-card" data-slider>
+      <div class="cc-slider">
+        <div class="cc-slides">
+          <div class="cc-slide"><img src="https://picsum.photos/id/106/400/300" alt="Art 1"></div>
+          <div class="cc-slide"><img src="https://picsum.photos/id/107/400/300" alt="Art 2"></div>
+          <div class="cc-slide"><img src="https://picsum.photos/id/108/400/300" alt="Art 3"></div>
+        </div>
+        <button class="cc-slider-btn cc-prev">❮</button>
+        <button class="cc-slider-btn cc-next">❯</button>
+        <div class="cc-dots"></div>
+      </div>
+      <div class="cc-icon">🎨</div>
+      <h3>Art & Craft</h3>
+      <div class="cc-desc">Finger painting, clay modeling, and recycled art to boost fine motor skills and imagination.</div>
+      <div class="cc-fact">⭐ Did you know? Clay play improves hand strength!</div>
+    </div>
+
+    <!-- Activity 2: Music & Movement -->
+    <div class="cc-card" data-slider>
+      <div class="cc-slider">
+        <div class="cc-slides">
+          <div class="cc-slide"><img src="https://picsum.photos/id/119/400/300" alt="Music 1"></div>
+          <div class="cc-slide"><img src="https://picsum.photos/id/120/400/300" alt="Music 2"></div>
+          <div class="cc-slide"><img src="https://picsum.photos/id/121/400/300" alt="Music 3"></div>
+        </div>
+        <button class="cc-slider-btn cc-prev">❮</button>
+        <button class="cc-slider-btn cc-next">❯</button>
+        <div class="cc-dots"></div>
+      </div>
+      <div class="cc-icon">🎵</div>
+      <h3>Music & Movement</h3>
+      <div class="cc-desc">Rhythm games, sing-alongs, and dance parties that build coordination and confidence.</div>
+      <div class="cc-fact">⭐ Music helps develop language and memory!</div>
+    </div>
+
+    <!-- Activity 3: Storytelling Circle -->
+    <div class="cc-card" data-slider>
+      <div class="cc-slider">
+        <div class="cc-slides">
+          <div class="cc-slide"><img src="https://picsum.photos/id/20/400/300" alt="Story 1"></div>
+          <div class="cc-slide"><img src="https://picsum.photos/id/21/400/300" alt="Story 2"></div>
+          <div class="cc-slide"><img src="https://picsum.photos/id/22/400/300" alt="Story 3"></div>
+        </div>
+        <button class="cc-slider-btn cc-prev">❮</button>
+        <button class="cc-slider-btn cc-next">❯</button>
+        <div class="cc-dots"></div>
+      </div>
+      <div class="cc-icon">📖</div>
+      <h3>Storytelling Circle</h3>
+      <div class="cc-desc">Puppet shows, picture books, and dramatic retellings to nurture a love for reading.</div>
+      <div class="cc-fact">⭐ Children who listen to stories develop empathy!</div>
+    </div>
+
+    <!-- Activity 4: Little Chefs -->
+    <div class="cc-card" data-slider>
+      <div class="cc-slider">
+        <div class="cc-slides">
+          <div class="cc-slide"><img src="https://picsum.photos/id/127/400/300" alt="Chef 1"></div>
+          <div class="cc-slide"><img src="https://picsum.photos/id/128/400/300" alt="Chef 2"></div>
+          <div class="cc-slide"><img src="https://picsum.photos/id/129/400/300" alt="Chef 3"></div>
+        </div>
+        <button class="cc-slider-btn cc-prev">❮</button>
+        <button class="cc-slider-btn cc-next">❯</button>
+        <div class="cc-dots"></div>
+      </div>
+      <div class="cc-icon">🍪</div>
+      <h3>Little Chefs</h3>
+      <div class="cc-desc">Simple no-bake recipes, fruit art, and kitchen safety – making learning delicious!</div>
+      <div class="cc-fact">⭐ Cooking teaches math and science in a tasty way!</div>
+    </div>
+
+    <!-- Activity 5: Yoga & Mindfulness -->
+    <div class="cc-card" data-slider>
+      <div class="cc-slider">
+        <div class="cc-slides">
+          <div class="cc-slide"><img src="https://picsum.photos/id/169/400/300" alt="Yoga 1"></div>
+          <div class="cc-slide"><img src="https://picsum.photos/id/170/400/300" alt="Yoga 2"></div>
+          <div class="cc-slide"><img src="https://picsum.photos/id/171/400/300" alt="Yoga 3"></div>
+        </div>
+        <button class="cc-slider-btn cc-prev">❮</button>
+        <button class="cc-slider-btn cc-next">❯</button>
+        <div class="cc-dots"></div>
+      </div>
+      <div class="cc-icon">🧘</div>
+      <h3>Yoga & Mindfulness</h3>
+      <div class="cc-desc">Animal poses, breathing exercises, and relaxation stories for calm minds and bodies.</div>
+      <div class="cc-fact">⭐ Yoga improves focus and emotional balance!</div>
+    </div>
+
+    <!-- Activity 6: Nature Explorers -->
+    <div class="cc-card" data-slider>
+      <div class="cc-slider">
+        <div class="cc-slides">
+          <div class="cc-slide"><img src="https://picsum.photos/id/15/400/300" alt="Nature 1"></div>
+          <div class="cc-slide"><img src="https://picsum.photos/id/16/400/300" alt="Nature 2"></div>
+          <div class="cc-slide"><img src="https://picsum.photos/id/17/400/300" alt="Nature 3"></div>
+        </div>
+        <button class="cc-slider-btn cc-prev">❮</button>
+        <button class="cc-slider-btn cc-next">❯</button>
+        <div class="cc-dots"></div>
+      </div>
+      <div class="cc-icon">🌱</div>
+      <h3>Nature Explorers</h3>
+      <div class="cc-desc">Gardening, bug hunts, and outdoor scavenger hunts to connect with the environment.</div>
+      <div class="cc-fact">⭐ Outdoor play boosts vitamin D and curiosity!</div>
+    </div>
+  </div>
+
+  <div class="cc-star cc-star1">✨</div>
+  <div class="cc-star cc-star2">🌟</div>
+</div>
+
+<script>
+  (function() {
+    // Initialize all sliders
+    const cards = document.querySelectorAll('.cc-card[data-slider]');
+    
+    cards.forEach(card => {
+      const slider = card.querySelector('.cc-slider');
+      const slidesContainer = slider.querySelector('.cc-slides');
+      const slides = slider.querySelectorAll('.cc-slide');
+      const prevBtn = slider.querySelector('.cc-prev');
+      const nextBtn = slider.querySelector('.cc-next');
+      const dotsContainer = slider.querySelector('.cc-dots');
+      
+      if (slides.length <= 1) return; // no slider needed
+      
+      let currentIndex = 0;
+      const totalSlides = slides.length;
+      
+      // Create dots
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('span');
+        dot.classList.add('cc-dot');
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsContainer.appendChild(dot);
+      }
+      
+      const dots = dotsContainer.querySelectorAll('.cc-dot');
+      
+      function goToSlide(index) {
+        if (index < 0) index = totalSlides - 1;
+        if (index >= totalSlides) index = 0;
+        currentIndex = index;
+        slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+        dots.forEach((dot, i) => {
+          if (i === currentIndex) dot.classList.add('active');
+          else dot.classList.remove('active');
+        });
+      }
+      
+      function nextSlide() {
+        goToSlide(currentIndex + 1);
+      }
+      
+      function prevSlide() {
+        goToSlide(currentIndex - 1);
+      }
+      
+      prevBtn.addEventListener('click', prevSlide);
+      nextBtn.addEventListener('click', nextSlide);
+      
+      // Optional: auto-advance every 5 seconds? Uncomment if desired
+      // let interval = setInterval(nextSlide, 5000);
+      // card.addEventListener('mouseenter', () => clearInterval(interval));
+      // card.addEventListener('mouseleave', () => interval = setInterval(nextSlide, 5000));
+    });
+  })();
+</script>
+</body>
+</html>
